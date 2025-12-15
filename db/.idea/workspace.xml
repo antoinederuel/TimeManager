@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b8334c64-5c05-4066-a944-c6f3d450e62d" name="Changes" comment="Ajout de la création et initialisation de la Database Commit #34">
+      <change afterPath="$PROJECT_DIR$/../build/spring_app/logs/ERROR-2025-10-15-PM.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../build/spring_app/logs/INFO-2025-10-15-PM.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../build/spring_app/logs/WARN-2025-10-15-PM.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../build/spring_app/logs/spring-app.2025-10-15_12.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../back/src/main/java/com/timemanager/backend/kpi/KpiController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../back/src/main/java/com/timemanager/backend/kpi/KpiController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../back/src/main/java/com/timemanager/backend/kpi/KpiService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../back/src/main/java/com/timemanager/backend/kpi/KpiService.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="33jsAzwz2ysvP1fQRhbsX5VVLdE" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.database.executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "features/KPI",
+    "last_opened_file_path": "C:/EPITECH/Time Manager/T-DEV-700-project-LIL_7/db",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="database" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
+      <module name="db" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/database.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-50da183f06c8-2887949eec09-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-233.13135.95" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b8334c64-5c05-4066-a944-c6f3d450e62d" name="Changes" comment="" />
+      <created>1759841677312</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1759841677312</updated>
+      <workItem from="1759841678444" duration="13797000" />
+      <workItem from="1759996712495" duration="12658000" />
+      <workItem from="1760342792299" duration="2686000" />
+      <workItem from="1760361556278" duration="1575000" />
+      <workItem from="1760431266381" duration="1180000" />
+      <workItem from="1760536079684" duration="24000" />
+    </task>
+    <task id="LOCAL-00001" summary="Ajout de la création et initialisation de la Database Commit #34">
+      <option name="closed" value="true" />
+      <created>1759850567954</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1759850567954</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Ajout de la création et initialisation de la Database Commit #34">
+      <option name="closed" value="true" />
+      <created>1759913616894</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1759913616894</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Ajout de la création et initialisation de la Database Commit #34">
+      <option name="closed" value="true" />
+      <created>1759935285774</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1759935285774</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Ajout de la création et initialisation de la Database Commit #34">
+      <option name="closed" value="true" />
+      <created>1760082224979</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1760082224979</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Ajout de la création et initialisation de la Database Commit #34" />
+    <option name="LAST_COMMIT_MESSAGE" value="Ajout de la création et initialisation de la Database Commit #34" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/db$database.coverage" NAME="database Coverage Results" MODIFIED="1760431935389" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>

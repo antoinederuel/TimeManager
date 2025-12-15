@@ -1,0 +1,139 @@
+name: Backend CI
+
+on:
+  push:
+    paths:
+      - 'back/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'back/**'
+
+jobs:
+  build:
+    name: Build and Test Backend
+    runs-on: ubuntu-latest
+    env:
+      # Expose les secrets GitHub en tant que variables d'environnement
+      # Assurez-vous que ces secrets sont bien configurés dans les paramètres de votre dépôt
+      MONGO_URI: ${{ secrets.MONGO_URI }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      SPRING_APPLICATION_NAME: TimeManager
+
+    steps:
+    - name: Checkout du code
+      uses: actions/checkout@v4
+
+    - name: Mise en place de JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Build avec Maven
+      # Exécute les tests et package l'application
+      # Le -B exécute Maven en mode batch (non-interactif)
+      # --file pointe vers le pom.xml de votre projet backend
+      run: mvn -B verify --file back/pom.xml
+
+    - name: Affichage du rapport de couverture dans la console
+      run: |
+        echo "## Rapport de couverture de code (JaCoCo)"
+        echo "----------------------------------------------------------------------"
+
+        # Définition des couleurs pour la console (ANSI escape codes)
+        GREEN='\033[0;32m'
+        YELLOW='\033[0;33m'
+        RED='\033[0;31m'
+        NC='\033[0m' # Pas de couleur
+        
+        # Utilisation de `awk` pour traiter le CSV, calculer les couvertures et générer le rapport
+        awk -F',' '
+        BEGIN {
+            total_instr_missed = 0;
+            total_instr_covered = 0;
+            bar_length_class = 25; # Longueur de la barre par classe
+        }
+        NR == 1 { # Skip header line
+            next;
+        }
+        {
+            CLASS_NAME = $3;
+            INSTRUCTION_MISSED = $4 + 0;
+            INSTRUCTION_COVERED = $5 + 0;
+
+            total_instr = INSTRUCTION_MISSED + INSTRUCTION_COVERED;
+            total_instr_missed += INSTRUCTION_MISSED;
+            total_instr_covered += INSTRUCTION_COVERED;
+
+            if (total_instr == 0) {
+                coverage_val = 0;
+                coverage_str = "N/A   ";
+            } else {
+                coverage_val = int((INSTRUCTION_COVERED * 100) / total_instr);
+                coverage_str = sprintf("%.2f%%", (INSTRUCTION_COVERED * 100) / total_instr);
+            }
+
+            # Générer la barre de progression pour la classe
+            filled_chars = int((coverage_val * bar_length_class) / 100);
+            progress_bar = "";
+            for (i = 0; i < filled_chars; i++) { progress_bar = progress_bar "█"; }
+            for (i = 0; i < bar_length_class - filled_chars; i++) { progress_bar = progress_bar "░"; }
+
+            # Affichage avec emoji, couleur et barre de progression
+            if (coverage_val >= 80) {
+                printf "\033[0;32m✅ %-25s: %-7s [%s]\033[0m\n", CLASS_NAME, coverage_str, progress_bar;
+            } else if (coverage_val >= 50) {
+                printf "\033[0;33m⚠️ %-25s: %-7s [%s]\033[0m\n", CLASS_NAME, coverage_str, progress_bar;
+            } else {
+                printf "\033[0;31m🚨 %-25s: %-7s [%s]\033[0m\n", CLASS_NAME, coverage_str, progress_bar;
+            }
+        }
+        END {
+            # Écrire les totaux dans un fichier pour le shell
+            print total_instr_missed > "/tmp/total_missed.txt";
+            print total_instr_covered > "/tmp/total_covered.txt";
+        }' back/target/site/jacoco/jacoco.csv
+
+        echo "----------------------------------------------------------------------"
+
+        # Calcul et affichage de la couverture globale
+        total_missed=$(cat /tmp/total_missed.txt)
+        total_covered=$(cat /tmp/total_covered.txt)
+        overall_total=$((total_missed + total_covered))
+        
+        if [ "$overall_total" -eq 0 ]; then overall_percent_val=0; else overall_percent_val=$((total_covered * 100 / overall_total)); fi
+        overall_percent_str=$(awk -v c="$total_covered" -v t="$overall_total" 'BEGIN {if (t==0) {printf "N/A"} else {printf "%.2f%%", (c*100)/t}}')
+
+        echo "Couverture globale des instructions: $overall_percent_str"
+
+        bar_length=40
+        filled_chars=$((overall_percent_val * bar_length / 100))
+        progress_bar=$(printf "%${filled_chars}s" | tr ' ' '█')
+        empty_bar=$(printf "%$((bar_length - filled_chars))s" | tr ' ' '░')
+
+        if [ "$overall_percent_val" -ge 80 ]; then
+            echo -e "${GREEN}Progression globale: [${progress_bar}${empty_bar}] ${overall_percent_str}${NC}"
+        elif [ "$overall_percent_val" -ge 50 ]; then
+            echo -e "${YELLOW}Progression globale: [${progress_bar}${empty_bar}] ${overall_percent_str}${NC}"
+        else
+            echo -e "${RED}Progression globale: [${progress_bar}${empty_bar}] ${overall_percent_str}${NC}"
+        fi
+        echo "----------------------------------------------------------------------"
+
+    - name: Upload du rapport de couverture de code
+      uses: actions/upload-artifact@v4
+      with:
+        name: jacoco-report
+        path: back/target/site/jacoco/
+
+    - name: Indication de succès de la pipeline
+      if: success()
+      run: |
+        echo "🎉 La pipeline a réussi avec succès ! 🎉"
+
+    - name: Indication d'échec de la pipeline
+      if: failure()
+      run: |
+        echo "❌ La pipeline a échoué ! Veuillez vérifier les logs ci-dessus. ❌"
